@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratyush Soni | Web Designer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0b1220;color:#fff}
+
+nav{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 8%;position:fixed;width:100%;top:0;
+ background:#0b1220;z-index:1000
+}
+nav h1{color:#38bdf8}
+nav a{color:white;margin-left:20px;text-decoration:none;transition:.3s}
+nav a:hover{color:#38bdf8}
+
+.hero{
+ height:100vh;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;text-align:center
+}
+.hero h1{font-size:3.2rem}
+.hero span{color:#38bdf8}
+.hero p{opacity:.7;margin-top:10px}
+
+.btn{
+ margin-top:20px;padding:12px 25px;border:none;
+ background:#38bdf8;color:black;border-radius:6px;
+ cursor:pointer;transition:.3s
+}
+.btn:hover{transform:scale(1.1)}
+
+section{padding:90px 8%}
+h2{text-align:center;margin-bottom:30px}
+
+.about{text-align:center;max-width:700px;margin:auto;opacity:.8}
+
+.projects{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px
+}
+.card{
+ background:#111827;padding:20px;border-radius:12px;
+ transition:.3s
+}
+.card:hover{transform:translateY(-10px)}
+.card p{opacity:.7}
+
+.buttons{display:flex;margin-top:15px}
+.buttons a{
+ width:100%;text-align:center;padding:10px;border-radius:6px;
+ background:#38bdf8;color:black;text-decoration:none;font-size:14px
+}
+
+.skills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.skill{background:#111827;padding:10px 15px;border-radius:20px}
+
+.contact{text-align:center}
+footer{text-align:center;padding:20px;opacity:.5}
+
+.fade{opacity:0;transform:translateY(30px);transition:1s}
+.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <h1>Pratyush</h1>
+ <div>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+ </div>
+</nav>
+
+<div class="hero">
+ <h1>Hi, I'm <span>Pratyush Soni</span></h1>
+ <p>Web Designer | CSE Student</p>
+ <button class="btn" onclick="scrollToSection('projects')">View Work</button>
+</div>
+
+<section id="about" class="fade">
+ <h2>About Me</h2>
+ <p class="about">
+ I'm a Computer Science student at Saint Andrews Institute of Technology and Management
+ (Batch 2025–2029). I design modern, responsive and user-friendly websites with smooth animations.
+ </p>
+</section>
+
+<section id="projects" class="fade">
+ <h2>Projects</h2>
+ <div class="projects">
+
+  <div class="card">
+   <h3>UI Design Project</h3>
+   <p>Modern UI design with clean layout and responsiveness.</p>
+   <div class="buttons">
+    <a href="https://pratyush90200.github.io/Project-html/" target="_blank">View Project</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3>Form Project</h3>
+   <p>Professional form design with structured inputs.</p>
+   <div class="buttons">
+    <a href="https://pratyush90200.github.io/form-project-/" target="_blank">View Project</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3>Backend Form</h3>
+   <p>Working backend-connected form (currently in progress).</p>
+   <div class="buttons">
+    <a href="#">Coming Soon</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3>Portfolio Website</h3>
+   <p>This portfolio website (currently being developed).</p>
+   <div class="buttons">
+    <a href="#">Coming Soon</a>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section id="skills" class="fade">
+ <h2>Skills</h2>
+ <div class="skills">
+  <div class="skill">HTML</div>
+  <div class="skill">CSS</div>
+  <div class="skill">JavaScript</div>
+  <div class="skill">UI/UX</div>
+  <div class="skill">Responsive Design</div>
+  <div class="skill">Animations</div>
+ </div>
+</section>
+
+<section id="contact" class="contact fade">
+ <h2>Contact</h2>
+ <p>Email: pratyush@example.com</p>
+ <p>GitHub: https://github.com/90200</p>
+</section>
+
+<footer>
+ © 2026 Pratyush Soni
+</footer>
+
+<script>
+function scrollToSection(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'})
+}
+
+const faders=document.querySelectorAll('.fade')
+window.addEventListener('scroll',()=>{
+ faders.forEach(el=>{
+  if(el.getBoundingClientRect().top < window.innerHeight-100){
+   el.classList.add('show')
+  }
+ })
+})
+</script>
+
+</body>
+</html>
